@@ -1,17 +1,17 @@
+//import {fetchIPData} from './fetchIPData.js';
+import { LeafletMap, TileLayer, Marker, Popup } from 'leaflet';
+
+
 const searchForm = document.getElementById('search-form');
 const searchInput = document.getElementById('search-input');
 const errorMessage = document.getElementById('error-message');
 const ipPattern = /^\d{1,3}(\.\d{1,3}){3}$/;
 const apiKey = 'at_NGgVEGFGvRflTw2f7DiuPqfYw4AwE';
-const API_URL = `https://ipify.org{apiKey}`;
 
-import { LeafletMap, TileLayer, Marker, Popup } from 'leaflet';
-//import 'leaflet/styles.css';
+
+
 const map = new LeafletMap('map').setView([35.7915, -78.7811], 13);
 const marker = new Marker([35.7915, -78.7811]).addTo(map);
-let endpoint = `https://geo.ipify.org/api/v2/country,city?apiKey=${apiKey}`;
-const response = await fetch(endpoint);
-const data = await response.json();
 
 new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
@@ -19,6 +19,11 @@ new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 marker.bindPopup("<b>Hello world!</b><br>I am a popup.").openPopup();
 
+
+
+let endpoint = `https://geo.ipify.org/api/v2/country,city?apiKey=${apiKey}`;
+const response = await fetch(endpoint);
+const data = await response.json();
 
 /**
  * Fetches IP or Domain data from IPify
@@ -35,6 +40,7 @@ function updateUI(data) {
   map.setView([lat, lng], 13);
   marker.setLatLng([lat, lng]);
 }
+
 async function fetchIPData(query = '') {
   try {
     if (query) {
@@ -57,7 +63,10 @@ async function fetchIPData(query = '') {
   }
 }
 
+
 // Handle form submission
+
+
 searchForm.addEventListener('submit', (event) => {
   event.preventDefault();
 
@@ -70,8 +79,7 @@ searchForm.addEventListener('submit', (event) => {
     return;
   }
 
-  errorMessage.textContent = '';
-  fetchIPData(query); // Matches your function name now
+  fetchIPData(query); 
 });
 
 // Load user's own IP on initial page load
