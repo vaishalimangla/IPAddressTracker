@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,25 +13,21 @@
 
   <!-- LeafletJS CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
-	<script type="importmap">
+  <script type="importmap">
 		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
 	</script>
- 
+
 
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <header class="header">
     <h1 class="title">IP Address Tracker</h1>
 
     <form id="search-form" class="search-form" novalidate>
-      <input
-        type="text"
-        id="search-input"
-        class="search-input"
-        placeholder="Search for any IP address or domain"
-        aria-label="Search for any IP address or domain"
-      />
+      <input type="text" id="search-input" class="search-input" placeholder="Search for any IP address or domain"
+        aria-label="Search for any IP address or domain" />
       <button type="submit" class="search-btn" aria-label="Submit search">
         <svg xmlns="http://w3.org" width="11" height="14">
           <path fill="none" stroke="#FFF" stroke-width="3" d="M2 1l6 6-6 6" />
@@ -63,10 +60,11 @@
   <main id="map" aria-label="Interactive location map"></main>
 
   <!-- LeafletJS Script -->
-   <div style="height: 400px"></div>
-   <script type="module">import {LeafletMap, TileLayer} from 'leaflet';		// the map code 
-	</script>
+  <div style="height: 400px"></div>
+  <script type="module">import { LeafletMap, TileLayer } from 'leaflet';		// the map code 
+  </script>
 
   <script type="module" src="script.js"></script>
 </body>
+
 </html>
