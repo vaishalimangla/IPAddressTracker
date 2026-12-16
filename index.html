@@ -1,34 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaishali Mangla | IP Address Tracker</title>
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | IP Address Tracker</title>
+  <!-- Google Font: Rubik -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+  <!-- LeafletJS CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
+	<script type="importmap">
+		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
+	</script>
+ 
+
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <header class="header">
+    <h1 class="title">IP Address Tracker</h1>
 
-  IP Address Tracker
+    <form id="search-form" class="search-form" novalidate>
+      <input
+        type="text"
+        id="search-input"
+        class="search-input"
+        placeholder="Search for any IP address or domain"
+        aria-label="Search for any IP address or domain"
+      />
+      <button type="submit" class="search-btn" aria-label="Submit search">
+        <svg xmlns="http://w3.org" width="11" height="14">
+          <path fill="none" stroke="#FFF" stroke-width="3" d="M2 1l6 6-6 6" />
+        </svg>
+      </button>
+    </form>
 
-  Search for any IP address or domain
+    <p id="error-message" class="error-message" aria-live="polite"></p>
 
-  IP Address
-  Location
-  Timezone
-    UTC <!-- add offset value dynamically using the API -->
-  ISP
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
+    <section class="results-card" aria-label="IP Address Information">
+      <div class="result-block">
+        <span class="result-label">IP ADDRESS</span>
+        <p id="ip-address" class="result-value">—</p>
+      </div>
+      <div class="result-block">
+        <span class="result-label">LOCATION</span>
+        <p id="location" class="result-value">—</p>
+      </div>
+      <div class="result-block">
+        <span class="result-label">TIMEZONE</span>
+        <p id="timezone" class="result-value">—</p>
+      </div>
+      <div class="result-block">
+        <span class="result-label">ISP</span>
+        <p id="isp" class="result-value">—</p>
+      </div>
+    </section>
+  </header>
+
+  <main id="map" aria-label="Interactive location map"></main>
+
+  <!-- LeafletJS Script -->
+   <div style="height: 400px"></div>
+   <script type="module">import {LeafletMap, TileLayer} from 'leaflet';		// the map code 
+	</script>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
