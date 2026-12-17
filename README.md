@@ -13,7 +13,7 @@
 - [Links](#links)
     - Solution URL: [GitHub Repository](https://github.com/vaishalimangla/IPAddressTracker)
     - Live Site URL: [Live Demo](https://vaishalimangla.github.io/IPAddressTracker/)
-- [My process](#my-process)
+## [My process](#my-process)
 
 - [Built with](#built-with)
     - Semantic HTML5 markup
