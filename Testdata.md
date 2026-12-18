@@ -19,3 +19,4 @@ Test Input	            Reason It Should Fail
 8.8.8.a	                Contains non-numeric characters
 google.com	            Domain name (blocked by your IP-only regex)
 http://8.8.8	        Includes protocol prefix
+999.999.999.999	        could not find location for that IP address
